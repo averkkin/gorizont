@@ -19,8 +19,13 @@ function gorizont_register_contacts_options() {
                 ->set_default_value( '8(3952)93-90-93' ),
             Field::make( 'text', 'contact_email', 'Почта' )
                 ->set_default_value( 'gorizont-tour@yandex.ru' ),
-            Field::make( 'text', 'contact_whatsapp', 'WhatsApp для кнопок «написать в WhatsApp»' )
-                ->set_default_value( '+79642710683' ),
+            Field::make( 'text', 'chat_button_text', 'Текст кнопки мессенджера' )
+                ->set_width( 50 )
+                ->set_default_value( 'написать в WhatsApp' )
+                ->set_help_text( 'Например: «написать в Max». Кнопка стоит на главной, в турах и на странице продукции.' ),
+            Field::make( 'text', 'chat_button_url', 'Ссылка кнопки мессенджера' )
+                ->set_width( 50 )
+                ->set_help_text( 'Полная ссылка вместе с https://, например на чат в Max или https://wa.me/79642710683.' ),
             Field::make( 'complex', 'contact_people', 'Контакты менеджеров в подвале' )
                 ->setup_labels( array( 'plural_name' => 'Менеджеры', 'singular_name' => 'менеджера' ) )
                 ->set_layout( 'tabbed-horizontal' )
@@ -101,8 +106,23 @@ function gorizont_email() {
     return gorizont_contact( 'contact_email', 'gorizont-tour@yandex.ru' );
 }
 
-function gorizont_whatsapp_url() {
-    return 'https://wa.me/' . preg_replace( '/\D/', '', gorizont_contact( 'contact_whatsapp', '+79642710683' ) );
+/**
+ * Кнопка мессенджера («написать в WhatsApp / Max»): текст и ссылка из админки.
+ * Пока ссылка не задана, ведёт в WhatsApp по номеру из старого поля contact_whatsapp.
+ */
+function gorizont_chat_button_url() {
+    $url = gorizont_contact( 'chat_button_url' );
+    if ( $url !== '' ) {
+        return $url;
+    }
+
+    $legacy = get_option( '_contact_whatsapp' );
+
+    return 'https://wa.me/' . preg_replace( '/\D/', '', $legacy ? $legacy : '+79642710683' );
+}
+
+function gorizont_chat_button_text() {
+    return gorizont_contact( 'chat_button_text', 'написать в WhatsApp' );
 }
 
 /**

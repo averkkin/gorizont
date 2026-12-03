@@ -11,7 +11,7 @@
                         </div>
                         <div class="hero-slide__buttons">
                             <a class="button" href="<?php echo esc_url(home_url('/tours-direct')); ?>">выбрать тур</a>
-                            <a class="button button--outline" href="<?php echo esc_url(gorizont_whatsapp_url()); ?>" target="_blank" rel="noopener">написать в WhatsApp</a>
+                            <a class="button button--outline" href="<?php echo esc_url(gorizont_chat_button_url()); ?>" target="_blank" rel="noopener"><?php echo esc_html(gorizont_chat_button_text()); ?></a>
                         </div>
                     </div>
                     <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/img/images/hero.jpg'); ?>" alt="" width="1920" height="847" class="hero-slide__background" aria-hidden="true">
@@ -26,7 +26,7 @@
                         </div>
                         <div class="hero-slide__buttons">
                             <a class="button" href="<?php echo esc_url(gorizont_schedule_page_url('intl_excursions', home_url('/#excursion'))); ?>">смотреть расписание</a>
-                            <a class="button button--outline" href="<?php echo esc_url(gorizont_whatsapp_url()); ?>" target="_blank" rel="noopener">написать в WhatsApp</a>
+                            <a class="button button--outline" href="<?php echo esc_url(gorizont_chat_button_url()); ?>" target="_blank" rel="noopener"><?php echo esc_html(gorizont_chat_button_text()); ?></a>
                         </div>
                     </div>
                     <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/img/images/hero-city.jpg'); ?>" alt="" width="1920" height="847" class="hero-slide__background" aria-hidden="true">
@@ -41,7 +41,7 @@
                         </div>
                         <div class="hero-slide__buttons">
                             <a class="button" href="<?php echo esc_url(gorizont_schedule_page_url('kids_tours', home_url('/#children'))); ?>">узнать больше</a>
-                            <a class="button button--outline" href="<?php echo esc_url(gorizont_whatsapp_url()); ?>" target="_blank" rel="noopener">написать в WhatsApp</a>
+                            <a class="button button--outline" href="<?php echo esc_url(gorizont_chat_button_url()); ?>" target="_blank" rel="noopener"><?php echo esc_html(gorizont_chat_button_text()); ?></a>
                         </div>
                     </div>
                     <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/img/images/hero-children.jpg'); ?>" alt="" width="1920" height="847" class="hero-slide__background" aria-hidden="true">
@@ -56,7 +56,7 @@
                         </div>
                         <div class="hero-slide__buttons">
                             <a class="button" href="<?php echo esc_url(gorizont_schedule_page_url('jeep_tours', home_url('/#jeep'))); ?>">смотреть туры</a>
-                            <a class="button button--outline" href="<?php echo esc_url(gorizont_whatsapp_url()); ?>" target="_blank" rel="noopener">написать в WhatsApp</a>
+                            <a class="button button--outline" href="<?php echo esc_url(gorizont_chat_button_url()); ?>" target="_blank" rel="noopener"><?php echo esc_html(gorizont_chat_button_text()); ?></a>
                         </div>
                     </div>
                     <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/img/images/hero-jeep-road.jpg'); ?>" alt="" width="1920" height="847" class="hero-slide__background" aria-hidden="true">
@@ -71,7 +71,7 @@
                         </div>
                         <div class="hero-slide__buttons">
                             <a class="button" href="<?php echo esc_url(gorizont_template_page_url('template-products.php') ?: home_url('/#products')); ?>">узнать больше</a>
-                            <a class="button button--outline" href="<?php echo esc_url(gorizont_whatsapp_url()); ?>" target="_blank" rel="noopener">написать в WhatsApp</a>
+                            <a class="button button--outline" href="<?php echo esc_url(gorizont_chat_button_url()); ?>" target="_blank" rel="noopener"><?php echo esc_html(gorizont_chat_button_text()); ?></a>
                         </div>
                     </div>
                     <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/img/images/hero-children-1.jpg'); ?>" alt="" width="1920" height="847" class="hero-slide__background" aria-hidden="true">

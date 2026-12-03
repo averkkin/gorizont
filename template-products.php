@@ -40,7 +40,7 @@ $products = new WP_Query(array(
                 <?php endif; ?>
                 <div class="actions">
                     <a class="button" href="#products-catalog">смотреть продукцию</a>
-                    <a class="button button--outline" href="<?php echo esc_url(gorizont_whatsapp_url()); ?>" target="_blank" rel="noopener">написать в WhatsApp</a>
+                    <a class="button button--outline" href="<?php echo esc_url(gorizont_chat_button_url()); ?>" target="_blank" rel="noopener"><?php echo esc_html(gorizont_chat_button_text()); ?></a>
                 </div>
             </div>
             <?php if ($hero_image) : ?>
