@@ -11,6 +11,8 @@ $query_args = array(
         'post_type'      => 'tours',
         'posts_per_page' => -1,
         'meta_query'     => array(),
+        // Порядок задаётся полем «Порядок» в туре (меньше — выше), дальше новые
+        'orderby'        => array('menu_order' => 'ASC', 'date' => 'DESC'),
 );
 
 // Фильтруем по типу (местные/выездные туры или экскурсии)
@@ -38,10 +40,12 @@ if ($tours_loop->have_posts()) :
         $tour_duration_days = carbon_get_post_meta($tour_id, 'tour_duration_days');
         $is_popular      = carbon_get_post_meta($tour_id, 'is_popular') ? '1' : '0';
         $tour_region     = carbon_get_post_meta($tour_id, 'tour_region');
+        $tour_level      = carbon_get_post_meta($tour_id, 'tour_level') ?: 'amateur';
         // Школьные поездки собираются под класс: вместо даты — длительность, сложности нет
         $is_kids_tour    = 'kids_tours' === $tour_type;
         // Без даты (школьные, джип-туры) в шапке карточки показываем длительность
-        $show_duration   = $is_kids_tour || ('' === trim((string) $tour_date) && '' !== trim((string) $tour_duration_days));
+        // Местные туры (ПВД): расписания нет — вместо даты продолжительность
+        $show_duration   = $is_kids_tour || 'local_tours' === $tour_type || ('' === trim((string) $tour_date) && '' !== trim((string) $tour_duration_days));
         $duration_days_count = 0;
 
         if (preg_match('/\d+/', (string) $tour_duration_days, $duration_matches)) {
@@ -50,6 +54,9 @@ if ($tours_loop->have_posts()) :
             $duration_days_count = (int) $tour_duration;
         } elseif ($tour_duration === 'other') {
             $duration_days_count = 1;
+        }
+        if ($show_duration && '' === trim((string) $tour_duration_days) && $duration_days_count) {
+            $tour_duration_days = sprintf('%d %s', $duration_days_count, gorizont_plural_days($duration_days_count));
         }
 
         $search_text     = trim(get_the_title() . ' ' . get_the_excerpt() . ' ' . $tour_date . ' ' . $tour_duration_days);
@@ -68,12 +75,14 @@ if ($tours_loop->have_posts()) :
                 data-tour-duration-days="<?php echo esc_attr($duration_days_count); ?>"
                 data-tour-popular="<?php echo esc_attr($is_popular); ?>"
                 data-tour-region="<?php echo esc_attr($tour_region); ?>"
+                data-tour-level="<?php echo esc_attr($tour_level); ?>"
+                id="tour-<?php echo esc_attr($tour_id); ?>"
                 data-tour-search="<?php echo esc_attr($search_text); ?>"
         >
             <div class="content">
                 <div class="tour-schedule__head<?php echo $show_duration ? ' tour-schedule__head--duration' : ''; ?>">
                     <?php if ($show_duration) : ?>
-                        <span class="title">Длительность</span>
+                        <span class="title">Продолжительность</span>
                         <span class="date"><?php echo esc_html($tour_duration_days); ?></span>
                     <?php else : ?>
                         <span class="title">Дата</span>

@@ -226,7 +226,7 @@ const initPhotoLightbox = () => {
     }
 
     const open = (previewElement) => {
-        const dayElement = previewElement.closest('.timeline__image')
+        const dayElement = previewElement.closest('.timeline__image, [data-js-photo-group]')
         // Glide в режиме карусели клонирует слайды — клоны пропускаем
         const previews = Array.from(dayElement.querySelectorAll('img[data-full]'))
             .filter((element) => !element.closest('.glide__slide--clone'))
@@ -243,7 +243,7 @@ const initPhotoLightbox = () => {
     }
 
     document.addEventListener('click', (event) => {
-        const previewElement = event.target.closest('.timeline__image img[data-full]')
+        const previewElement = event.target.closest('.timeline__image img[data-full], [data-js-photo-group] img[data-full]')
 
         if (previewElement) {
             open(previewElement)
@@ -251,7 +251,7 @@ const initPhotoLightbox = () => {
     })
 
     document.addEventListener('keydown', (event) => {
-        const previewElement = event.target.closest?.('.timeline__image img[data-full]')
+        const previewElement = event.target.closest?.('.timeline__image img[data-full], [data-js-photo-group] img[data-full]')
 
         if (previewElement && (event.key === 'Enter' || event.key === ' ')) {
             event.preventDefault()
@@ -355,6 +355,7 @@ const initTourScheduleFilters = () => {
                 const isMatchingFilter = activeFilter === 'all'
                     || (activeFilter === 'popular' && tourElement.dataset.tourPopular === '1')
                     || (activeFilter.startsWith('region-') && activeFilter === `region-${tourElement.dataset.tourRegion}`)
+                    || (activeFilter.startsWith('level-') && activeFilter === `level-${tourElement.dataset.tourLevel}`)
                     || isMatchingDurationRange(tourElement)
                 const isMatchingSearch = !searchQuery
                     || normalizeText(tourElement.dataset.tourSearch || '').includes(searchQuery)
@@ -475,12 +476,29 @@ const initProductsCatalog = () => {
     })
 }
 
-// Вкладки форматов на странице расписания (1, 2, 3 дня)
+// Вкладки «Продолжительность» (1, 2, 3, 4 дня). На ПВД они же переключают список туров ниже,
+// а кнопки маршрутов ведут к карточке своего тура
 const initScheduleFormats = () => {
+    const normalize = (text) => (text || '').toLocaleLowerCase('ru-RU').replace(/ё/g, 'е').replace(/[^a-zа-я0-9]+/g, ' ').trim()
+
     document.querySelectorAll('[data-js-schedule-formats]').forEach((formatsElement) => {
         const tabElements = Array.from(formatsElement.querySelectorAll('[role="tab"]'))
+        const linkedSchedule = document.querySelector('[data-js-linked-formats]')
+        const tours = linkedSchedule ? Array.from(linkedSchedule.querySelectorAll('.tour-schedule__tour')) : []
+
+        // Список туров ниже показывает только туры выбранной продолжительности
+        const syncSchedule = (tabElement) => {
+            if (!linkedSchedule) {
+                return
+            }
+            const days = (tabElement.textContent.match(/\d+/) || [])[0]
+            const filterButton = linkedSchedule.querySelector(`[data-filter="${days ? `days-${days}` : 'all'}"] button`)
+                || linkedSchedule.querySelector('[data-filter="all"] button')
+            filterButton?.click()
+        }
 
         const selectTab = (selectedTab) => {
+            syncSchedule(selectedTab)
             tabElements.forEach((tabElement) => {
                 const isSelected = tabElement === selectedTab
                 const panelElement = document.getElementById(tabElement.getAttribute('aria-controls'))
@@ -493,6 +511,35 @@ const initScheduleFormats = () => {
                     panelElement.hidden = !isSelected
                 }
             })
+        }
+        // Кнопки маршрутов: ищем тур с таким названием (по первой части, без высоты «— 1620 м»)
+        formatsElement.querySelectorAll('[data-js-route]').forEach((routeButton) => {
+            const key = normalize(routeButton.textContent.split(/\s[–—-]\s|\d{3,}/)[0])
+            const tour = key && tours.find((tourElement) => {
+                const title = normalize(tourElement.querySelector('.title')?.textContent)
+                return title && (title.includes(key) || key.includes(title))
+            })
+            if (!tour) {
+                return
+            }
+            routeButton.classList.add('is-link')
+            routeButton.addEventListener('click', () => {
+                // Тур может быть в другой вкладке — открываем вкладку его продолжительности
+                const days = tour.dataset.tourDurationDays
+                const tab = tabElements.find((tabElement) => (tabElement.textContent.match(/\d+/) || [])[0] === days)
+                if (tab && tab.getAttribute('aria-selected') !== 'true') {
+                    selectTab(tab)
+                }
+                tour.hidden = false
+                tour.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                tour.classList.remove('is-target')
+                void tour.offsetWidth
+                tour.classList.add('is-target')
+            })
+        })
+
+        if (tabElements[0]) {
+            syncSchedule(tabElements.find((tabElement) => tabElement.getAttribute('aria-selected') === 'true') || tabElements[0])
         }
 
         tabElements.forEach((tabElement, index) => {
@@ -766,6 +813,7 @@ const initPage = () => {
     initTourScheduleFilters()
     initScheduleFormats()
     initProductsCatalog()
+    initScrollDownArrows()
 }
 
 if (document.readyState === 'loading') {
@@ -773,3 +821,30 @@ if (document.readyState === 'loading') {
 } else {
     initPage()
 }
+// Стрелка «вниз» на первом экране: прокрутка к следующему блоку
+function initScrollDownArrows() {
+    document.querySelectorAll('.hero__arrow-down, .hero-slide__arrow-down').forEach((arrow) => {
+        const section = arrow.closest('section')
+        const next = section && section.nextElementSibling
+        if (!next) {
+            return
+        }
+        arrow.removeAttribute('aria-hidden')
+        arrow.setAttribute('role', 'button')
+        arrow.setAttribute('tabindex', '0')
+        arrow.setAttribute('aria-label', 'Прокрутить вниз')
+        const go = () => {
+            const header = document.querySelector('.header')
+            const offset = header && getComputedStyle(header).position === 'fixed' ? header.offsetHeight : 0
+            window.scrollTo({ top: next.getBoundingClientRect().top + window.scrollY - offset, behavior: 'smooth' })
+        }
+        arrow.addEventListener('click', go)
+        arrow.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault()
+                go()
+            }
+        })
+    })
+}
+

@@ -8,6 +8,10 @@
     display: flex;
     flex-direction: column;
     gap: fluid(50, 15);
+
+    &[hidden] {
+      display: none;
+    }
   }
 
   .inner {
@@ -105,9 +109,15 @@
     display: flex;
     gap: fluid(60, 20);
     justify-content: space-between;
+    scroll-margin-top: rem(120);
 
     &[hidden] {
       display: none;
+    }
+
+    // Подсветка тура, к которому перешли по кнопке маршрута
+    &.is-target {
+      animation: tour-target 2.4s ease-out;
     }
 
     .content {
@@ -256,4 +266,14 @@
       }
     }
   }
+}
+
+@keyframes tour-target {
+  0%, 30% { box-shadow: 0 0 0 rem(4) var(--color-accent); border-radius: rem(24); }
+  100% { box-shadow: 0 0 0 rem(4) transparent; border-radius: rem(24); }
+}
+
+// ПВД: без заголовка списка — отступ сверху меньше
+.tour-schedule--linked .inner {
+  padding-top: fluid(40, 20);
 }

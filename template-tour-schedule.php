@@ -25,22 +25,26 @@ $tour_type = carbon_get_post_meta($page_id, 'tour_type_filter');
 
 // Местные туры короткие — фильтруем по дням, школьные — по России и за рубеж, у остальных диапазоны
 if ('local_tours' === $tour_type) {
-    $schedule_filters = array('all' => 'Все', 'days-1' => '1 день', 'days-2' => '2 дня', 'days-3' => '3 дня');
+    $schedule_filters = array('all' => 'Все', 'days-1' => '1 день', 'days-2' => '2 дня', 'days-3' => '3 дня', 'days-4' => '4 дня');
 } elseif ('kids_tours' === $tour_type || 'intl_excursions' === $tour_type) {
     $schedule_filters = array('all' => 'Все', 'region-russia' => 'По России', 'region-abroad' => 'За рубеж');
 } elseif ('jeep_tours' === $tour_type) {
     $schedule_filters = array('all' => 'Все', 'region-russia' => 'Байкал', 'region-abroad' => 'Монголия');
 } else {
-    $schedule_filters = array('all' => 'Все', 'popular' => 'Популярные туры', 'duration-up-to-7' => 'до 7-ми дней', 'duration-up-to-15' => 'до 15-ти дней', 'duration-over-15' => 'более 15-ти дней');
+    // Многодневные горные туры — по уровню подготовки (поле «Уровень» в туре)
+    $schedule_filters = array('all' => 'Все', 'level-beginner' => 'Для начинающих', 'level-amateur' => 'Для любителей', 'level-advanced' => 'Для продвинутых');
 }
+
+// ПВД: вкладки «Продолжительность» сверху сами переключают список туров — свой заголовок и фильтр списка не нужны (дублировали)
+$linked_formats = 'local_tours' === $tour_type && !empty(carbon_get_post_meta($page_id, 'schedule_formats'));
 
 $section_title = get_the_title();
 $search_id = 'tour-schedule-search-' . $page_id;
 ?>
 
-    <section class="tour-schedule" aria-labelledby="tour-schedule-title">
+    <section class="tour-schedule<?php echo $linked_formats ? ' tour-schedule--linked' : ''; ?>" aria-labelledby="tour-schedule-title"<?php echo $linked_formats ? ' data-js-linked-formats' : ''; ?>>
         <div class="container inner">
-            <header class="tour-schedule__header">
+            <header class="tour-schedule__header"<?php echo $linked_formats ? ' hidden' : ''; ?>>
                 <h2 id="tour-schedule-title" class="h2"><?php echo esc_html($section_title); ?> <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/img/icons/line-decor.svg'); ?>" alt="" class="h2-decor" aria-hidden="true"></h2>
 
                 <div class="tour-filter" data-js-tour-filter>

@@ -15,6 +15,8 @@ $currency   = carbon_get_post_meta($tour_id, 'tour_currency');
 $hero_description = carbon_get_post_meta($tour_id, 'tour_hero_description');
 // У школьных поездок вместо сложности — для кого программа
 $is_kids_tour = 'kids_tours' === $tour_type;
+// Экскурсионный тур: в программе без фото по дням, все фото одним блоком после описания (клиент, 11.12)
+$is_excursion = 'intl_excursions' === $tour_type;
 $currency_symbols = array(
     'rub' => '₽',
     'usd' => '$',
@@ -59,11 +61,14 @@ $currency_symbol = isset($currency_symbols[$currency]) ? $currency_symbols[$curr
                     </div>
                 </div>
                 <?php
-                // Пустые плашки не выводим: у недозаполненного тура не будет «Сложность:» без значения
+                // Пустые плашки не выводим: у недозаполненного тура не будет «Сложность:» без значения.
+                // Пять плашек по схеме клиента: Формат / Где / Когда / Продолжительность / Сложность
                 $meta_items = array_filter(array(
+                    'Формат:' => $format,
+                    'Где:' => carbon_get_post_meta($tour_id, 'tour_where'),
+                    'Когда:' => carbon_get_post_meta($tour_id, 'tour_when'),
                     'Продолжительность:' => $duration,
                     ($is_kids_tour ? 'Для кого:' : 'Сложность:') => $difficulty,
-                    'Формат:' => $format,
                 ), function ($value) {
                     return '' !== trim((string) $value);
                 });
@@ -85,6 +90,37 @@ $currency_symbol = isset($currency_symbols[$currency]) ? $currency_symbols[$curr
     </div>
 
     <?php $program = carbon_get_post_meta($tour_id, 'tour_program'); ?>
+    <?php
+    if ($is_excursion) :
+        // Все фото программы по порядку дней + старая галерея тура, без повторов
+        $tour_photos = array();
+        foreach ((array) $program as $day) {
+            if (!empty($day['day_images']) && is_array($day['day_images'])) {
+                $tour_photos = array_merge($tour_photos, array_filter(array_map('absint', $day['day_images'])));
+            }
+        }
+        $tour_photos = array_values(array_unique(array_merge($tour_photos, array_filter(array_map('absint', (array) carbon_get_post_meta($tour_id, 'tour_gallery'))))));
+        if (!empty($tour_photos)) : ?>
+    <section class="tour-photos" aria-labelledby="tour-photos-title">
+        <div class="container">
+            <h2 id="tour-photos-title" class="h2">Фотографии</h2>
+            <div class="tour-photos__grid" data-js-photo-group>
+                <?php foreach ($tour_photos as $photo_id) : ?>
+                    <?php echo wp_get_attachment_image($photo_id, 'large', false, array(
+                        'class'      => 'tour-photos__img',
+                        'data-full'  => wp_get_attachment_image_url($photo_id, 'full'),
+                        'tabindex'   => '0',
+                        'role'       => 'button',
+                        'aria-label' => 'Увеличить фото',
+                        'loading'    => 'lazy',
+                    )); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+                <?php endforeach; ?>
+            </div>
+        </div>
+        <?php if (empty($program)) { get_template_part('template-parts/photo-lightbox'); } ?>
+    </section>
+        <?php endif;
+    endif; ?>
     <?php if (!empty($program)) : ?>
     <section class="tour-timeline" aria-labelledby="tour-timeline-title">
         <div class="container">
@@ -102,6 +138,10 @@ $currency_symbol = isset($currency_symbols[$currency]) ? $currency_symbols[$curr
 
                         if (empty($day_images) && !empty($day['day_img'])) {
                             $day_images[] = $day['day_img'];
+                        }
+
+                        if ($is_excursion) {
+                            $day_images = array(); // фото экскурсионного тура — общим блоком выше
                         }
 
                         $day_images_count = count($day_images);

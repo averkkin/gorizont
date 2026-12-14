@@ -54,11 +54,13 @@
   &__meta-grid {
     width: 100%;
     display: flex;
+    flex-wrap: wrap; // пять плашек: при нехватке места переносятся
     justify-content: space-between;
     gap: fluid(40, 20);
 
     & .group-meta {
       flex: 1;
+      min-width: rem(170);
       display: grid;
       grid-template-columns: fluid(9, 3) 1fr;
       grid-template-rows: auto auto;

@@ -706,7 +706,7 @@ button[aria-label]::before {
   justify-content: space-between;
   align-items: center;
   height: clamp(5rem, 4.597107438rem + 1.652892562vw, 6.25rem);
-  background-color: var(--color-dark);
+  background-color: var(--color-brown);
   color: var(--color-light);
   z-index: 99;
 }
@@ -792,8 +792,15 @@ button[aria-label]::before {
   pointer-events: none;
 }
 
+body:has(#primary > #hero-glide:first-child, #primary > .hero:first-child) .header {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  background: linear-gradient(to bottom, rgba(20, 16, 14, 0.55), rgba(20, 16, 14, 0));
+}
+
 .footer {
-  background-color: var(--color-dark);
+  background-color: var(--color-brown);
   padding-block: clamp(1.875rem, 1.5728305785rem + 1.2396694215vw, 2.8125rem);
   display: flex;
   flex-direction: column;
@@ -1519,6 +1526,9 @@ button[aria-label]::before {
   flex-direction: column;
   gap: clamp(0.9375rem, 0.2324380165rem + 2.8925619835vw, 3.125rem);
 }
+.tour-schedule__header[hidden] {
+  display: none;
+}
 .tour-schedule .inner {
   display: flex;
   flex-direction: column;
@@ -1596,9 +1606,13 @@ button[aria-label]::before {
   display: flex;
   gap: clamp(1.25rem, 0.444214876rem + 3.305785124vw, 3.75rem);
   justify-content: space-between;
+  scroll-margin-top: 7.5rem;
 }
 .tour-schedule__tour[hidden] {
   display: none;
+}
+.tour-schedule__tour.is-target {
+  animation: tour-target 2.4s ease-out;
 }
 .tour-schedule__tour .content {
   display: flex;
@@ -1713,6 +1727,20 @@ button[aria-label]::before {
   }
 }
 
+@keyframes tour-target {
+  0%, 30% {
+    box-shadow: 0 0 0 0.25rem var(--color-accent);
+    border-radius: 1.5rem;
+  }
+  100% {
+    box-shadow: 0 0 0 0.25rem transparent;
+    border-radius: 1.5rem;
+  }
+}
+.tour-schedule--linked .inner {
+  padding-top: clamp(1.25rem, 0.847107438rem + 1.652892562vw, 2.5rem);
+}
+
 .schedule-formats {
   color: var(--color-dark);
   background-color: var(--color-light);
@@ -1735,24 +1763,39 @@ button[aria-label]::before {
 .schedule-formats__tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: clamp(0.9375rem, 0.8367768595rem + 0.4132231405vw, 1.25rem);
-  padding-block: clamp(1.25rem, 1.048553719rem + 0.826446281vw, 1.875rem);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.062745098);
+  gap: 0.375rem;
+  border-bottom: 2px solid var(--color-accent);
 }
 .schedule-formats__tab {
   font-size: clamp(1rem, 0.9194214876rem + 0.3305785124vw, 1.25rem);
-  padding: 0;
+  margin-bottom: -2px;
+  padding: clamp(0.625rem, 0.5041322314rem + 0.4958677686vw, 1rem) clamp(1.125rem, 0.8429752066rem + 1.1570247934vw, 2rem);
   color: var(--color-dark);
-  border-bottom: 2px solid transparent;
-  background: none;
+  font-weight: 600;
+  border: 2px solid var(--color-dark-15);
+  border-bottom-color: var(--color-accent);
+  border-radius: 1rem 1rem 0 0;
+  background: var(--color-dark-10);
   cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+@media (any-hover: hover) {
+  .schedule-formats__tab:hover {
+    background: var(--color-dark-15);
+  }
+}
+@media (any-hover: none) {
+  .schedule-formats__tab:active {
+    background: var(--color-dark-15);
+  }
 }
 .schedule-formats__tab.active {
-  border-bottom-color: var(--color-accent);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
 }
 .schedule-formats__tab:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 0.25rem;
+  outline: 2px solid var(--color-dark);
+  outline-offset: 0.125rem;
 }
 .schedule-formats__panel {
   display: grid;
@@ -1848,10 +1891,44 @@ button[aria-label]::before {
   gap: clamp(0.5rem, 0.4194214876rem + 0.3305785124vw, 0.75rem);
 }
 .schedule-formats__routes li {
+  display: flex;
+}
+.schedule-formats__routes-title {
+  font-size: clamp(1.5rem, 1.2582644628rem + 0.9917355372vw, 2.25rem);
+  color: var(--color-dark);
+}
+.schedule-formats__route {
   font-size: clamp(0.875rem, 0.7944214876rem + 0.3305785124vw, 1.125rem);
   padding: 0.625rem 1.125rem;
+  color: var(--color-dark);
   border: 1px solid var(--color-dark-20);
   border-radius: 62.4375rem;
+  background: none;
+  cursor: default;
+}
+.schedule-formats__route.is-link {
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.schedule-formats__route.is-link::after {
+  content: " ↓";
+  opacity: 0.5;
+}
+@media (any-hover: hover) {
+  .schedule-formats__route.is-link:hover {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+}
+@media (any-hover: none) {
+  .schedule-formats__route.is-link:active {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+}
+.schedule-formats__route:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 0.125rem;
 }
 @media (width <= 63.99875rem) {
   .schedule-formats__panel {
@@ -1909,11 +1986,13 @@ button[aria-label]::before {
 .tour-description__meta-grid {
   width: 100%;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: clamp(1.25rem, 0.847107438rem + 1.652892562vw, 2.5rem);
 }
 .tour-description__meta-grid .group-meta {
   flex: 1;
+  min-width: 10.625rem;
   display: grid;
   grid-template-columns: clamp(0.1875rem, 0.0666322314rem + 0.4958677686vw, 0.5625rem) 1fr;
   grid-template-rows: auto auto;
@@ -2365,6 +2444,49 @@ button[aria-label]::before {
 
 .photo-lightbox[open] {
   animation: motion-fade 0.3s ease both;
+}
+
+.tour-photos {
+  padding-top: clamp(4.375rem, 2.9648760331rem + 5.7851239669vw, 8.75rem);
+  color: var(--color-dark);
+  background-color: var(--color-light);
+}
+.tour-photos .h2 {
+  font-size: clamp(2.25rem, 1.041322314rem + 4.958677686vw, 6rem);
+  color: var(--color-dark);
+  margin-bottom: 3.125rem;
+}
+.tour-photos__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17.5rem, 1fr));
+  gap: clamp(0.625rem, 0.423553719rem + 0.826446281vw, 1.25rem);
+}
+.tour-photos__img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border-radius: clamp(0.875rem, 0.673553719rem + 0.826446281vw, 1.5rem);
+  cursor: zoom-in;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+@media (any-hover: hover) {
+  .tour-photos__img:hover {
+    transform: scale(1.02);
+    filter: brightness(1.05);
+  }
+}
+@media (any-hover: none) {
+  .tour-photos__img:active {
+    transform: scale(1.02);
+    filter: brightness(1.05);
+  }
+}
+.tour-photos__img:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 0.1875rem;
+}
+.tour-photos + .tour-timeline {
+  padding-top: clamp(3.125rem, 2.117768595rem + 4.132231405vw, 6.25rem);
 }
 
 .tour-team {
@@ -3745,6 +3867,11 @@ button[aria-label]::before {
 
 .hero__arrow-down {
   animation: motion-bob 2.4s ease-in-out 1.2s infinite;
+}
+
+.hero__arrow-down,
+.hero-slide__arrow-down {
+  cursor: pointer;
 }
 
 .button {

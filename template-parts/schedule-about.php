@@ -43,8 +43,8 @@ $split_lines = static function ($text) {
     <section class="schedule-formats" aria-labelledby="schedule-formats-title" data-js-schedule-formats>
         <div class="container inner">
             <header class="schedule-formats__header">
-                <h2 id="schedule-formats-title" class="h2"><?php echo esc_html($formats_title ?: 'Форматы походов'); ?></h2>
-                <div class="schedule-formats__tabs" role="tablist" aria-label="<?php echo esc_attr($formats_title ?: 'Форматы походов'); ?>">
+                <h2 id="schedule-formats-title" class="h2"><?php echo esc_html($formats_title ?: 'Продолжительность'); ?></h2>
+                <div class="schedule-formats__tabs" role="tablist" aria-label="<?php echo esc_attr($formats_title ?: 'Продолжительность'); ?>">
                     <?php foreach ($formats as $index => $format) : ?>
                         <button
                                 type="button"
@@ -92,10 +92,11 @@ $split_lines = static function ($text) {
 
                     <?php if ($routes) : ?>
                         <section class="schedule-formats__routes">
-                            <h4 class="schedule-formats__label">Маршруты</h4>
+                            <h3 class="h3 schedule-formats__routes-title">Маршруты</h3>
                             <ul>
                                 <?php foreach ($routes as $route) : ?>
-                                    <li><?php echo esc_html(ltrim($route, '-– ')); ?></li>
+                                    <?php // Кнопка ведёт к карточке тура ниже (связь по названию — initScheduleFormats) ?>
+                                    <li><button type="button" class="schedule-formats__route" data-js-route><?php echo esc_html(ltrim($route, '-– ')); ?></button></li>
                                 <?php endforeach; ?>
                             </ul>
                         </section>

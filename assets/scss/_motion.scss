@@ -98,6 +98,12 @@
   animation: motion-bob 2.4s ease-in-out 1.2s infinite;
 }
 
+// Стрелки «вниз» кликабельны (initScrollDownArrows)
+.hero__arrow-down,
+.hero-slide__arrow-down {
+  cursor: pointer;
+}
+
 // Кнопки: лёгкий подъём при наведении и отклик при нажатии
 .button {
   transition-property: background-color, color, border-color, transform, box-shadow;

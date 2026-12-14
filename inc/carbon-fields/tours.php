@@ -50,7 +50,7 @@ function crb_attach_page_and_tour_fields() {
                 ))
                 ->set_header_template('<%- label %>'),
 
-            Field::make('text', 'schedule_formats_title', 'Заголовок форматов')->set_default_value('Форматы походов'),
+            Field::make('text', 'schedule_formats_title', 'Заголовок вкладок')->set_default_value('Продолжительность'),
             Field::make('complex', 'schedule_formats', 'Форматы (вкладки)')
                 ->setup_labels(array('plural_name' => 'Форматы', 'singular_name' => 'формат'))
                 ->set_layout('tabbed-horizontal')
@@ -79,7 +79,7 @@ function register_tours_cpt() {
         ),
         'public' => true,
         'has_archive' => false,
-        'supports' => array('title', 'editor', 'thumbnail', 'excerpt'),
+        'supports' => array('title', 'editor', 'thumbnail', 'excerpt', 'page-attributes'),
         'menu_icon' => 'dashicons-palmtree',
     ));
 }
@@ -115,8 +115,15 @@ function crb_attach_tour_type() {
                     'abroad' => 'За рубеж',
                 ))
                 ->set_help_text('Определяет, под какой кнопкой фильтра на странице раздела появится тур: «По России» — первая, «За рубеж» — вторая. Нужно для экскурсионных туров, школьных поездок и Jeep Trip, для горных туров можно не заполнять'),
-            Field::make('checkbox', 'is_popular', 'Популярный тур')
-                ->set_help_text('Попадает в фильтр «Популярные туры» в разделе выездных горных туров'),
+            Field::make('select', 'tour_level', 'Уровень (кнопки-фильтры многодневных туров)')
+                ->add_options(array(
+                    'beginner' => 'Для начинающих',
+                    'amateur'  => 'Для любителей',
+                    'advanced' => 'Для продвинутых',
+                ))
+                ->set_default_value('amateur')
+                ->set_help_text('Нужно для горных многодневных туров. Порядок туров в списке — поле «Порядок» справа: меньше число — выше'),
+            // «Популярный тур» убран из формы: фильтр «Популярные туры» заменён уровнями (клиент, 11.12). Данные в базе остаются
             Field::make('select', 'tour_duration', 'Длительность (для фильтра)')
                 ->set_help_text('Нужна для кнопок-фильтров по длительности. Сам текст на сайте задаётся ниже, в поле «Продолжительность»')
                 ->add_options(array(
@@ -158,6 +165,10 @@ function crb_attach_single_tour_fields() {
             // 1. Блок "Описание тура" (желтая плашка)
             Field::make('textarea', 'tour_hero_description', 'Описание тура')
                 ->set_help_text('Текст в блоке «Описание тура» на странице тура. Абзацы разделяйте пустой строкой. Если пусто — берётся текст из «Отрывка»'),
+            Field::make('text', 'tour_where', 'Где (например: Кавказ, Эльбрус)')
+                ->set_help_text('Плашка на странице тура'),
+            Field::make('text', 'tour_when', 'Когда (например: июль — август)')
+                ->set_help_text('Плашка на странице тура'),
             Field::make('text', 'tour_duration_days', 'Продолжительность (например: 4 дня / 3 ночи)')
                 ->set_help_text('Текст на странице тура. В карточке показывается, если не указана дата начала'),
             Field::make('text', 'tour_difficulty', 'Сложность (например: доступно всем)')

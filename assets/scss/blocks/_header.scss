@@ -4,7 +4,7 @@
   justify-content: space-between;
   align-items: center;
   height: fluid(100, 80);
-  background-color: var(--color-dark);
+  background-color: var(--color-brown);
   color: var(--color-light);
   z-index: 99;
 
@@ -91,3 +91,12 @@
   }
 }
 
+
+// Страницы с большим фото на первом экране: шапка прозрачная, поверх фото (клиент: «чёрная рамка — нет»).
+// Лёгкое затемнение сверху, чтобы логотип и меню читались на любом снимке
+body:has(#primary > #hero-glide:first-child, #primary > .hero:first-child) .header {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  background: linear-gradient(to bottom, rgb(20 16 14 / 0.55), rgb(20 16 14 / 0));
+}

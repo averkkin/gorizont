@@ -25,30 +25,40 @@
     color: var(--color-dark);
   }
 
+  // Вкладки «как у папок»: явно видно, что их можно нажать и какая открыта
   &__tabs {
     display: flex;
     flex-wrap: wrap;
-    gap: fluid(20, 15);
-    padding-block: fluid(30, 20);
-    border-bottom: 1px solid #00000010;
+    gap: rem(6);
+    border-bottom: 2px solid var(--color-accent);
   }
 
   &__tab {
     @include fluid-text(20, 16);
 
-    padding: 0;
+    margin-bottom: -2px;
+    padding: fluid(16, 10) fluid(32, 18);
     color: var(--color-dark);
-    border-bottom: 2px solid transparent;
-    background: none;
+    font-weight: 600;
+    border: 2px solid var(--color-dark-15);
+    border-bottom-color: var(--color-accent);
+    border-radius: rem(16) rem(16) 0 0;
+    background: var(--color-dark-10);
     cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+
+    @include hover {
+      background: var(--color-dark-15);
+    }
 
     &.active {
-      border-bottom-color: var(--color-accent);
+      background: var(--color-accent);
+      border-color: var(--color-accent);
     }
 
     &:focus-visible {
-      outline: 2px solid var(--color-accent);
-      outline-offset: rem(4);
+      outline: 2px solid var(--color-dark);
+      outline-offset: rem(2);
     }
   }
 
@@ -160,11 +170,45 @@
     }
 
     li {
-      @include fluid-text(18, 14);
+      display: flex;
+    }
+  }
 
-      padding: rem(10) rem(18);
-      border: 1px solid var(--color-dark-20);
-      border-radius: rem(999);
+  // «Маршруты» — крупно, как заголовок блока
+  &__routes-title {
+    @include fluid-text(36, 24);
+    color: var(--color-dark);
+  }
+
+  // Кнопка маршрута: переносит к карточке этого тура
+  &__route {
+    @include fluid-text(18, 14);
+
+    padding: rem(10) rem(18);
+    color: var(--color-dark);
+    border: 1px solid var(--color-dark-20);
+    border-radius: rem(999);
+    background: none;
+    cursor: default;
+
+    &.is-link {
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+
+      &::after {
+        content: ' ↓';
+        opacity: 0.5;
+      }
+
+      @include hover {
+        background: var(--color-accent);
+        border-color: var(--color-accent);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: rem(2);
     }
   }
 

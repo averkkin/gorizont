@@ -14,7 +14,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * У выездных туров даты бывают условными, их не трогаем.
  */
 function gorizont_schedule_is_dated( $tour_type ) {
-    return 'local_tours' === $tour_type;
+    // Клиент: «расписания у нас нигде не будет» — даты не ведутся, туры не прячем и не сортируем по дате
+    return false;
 }
 
 /**
@@ -131,4 +132,23 @@ function gorizont_plural_tours( $count ) {
     }
 
     return $count . ' ' . $word;
+}
+
+/**
+ * «день», «дня», «дней» для числа.
+ */
+function gorizont_plural_days( $count ) {
+    $mod100 = $count % 100;
+    $mod10  = $count % 10;
+
+    if ( $mod100 >= 11 && $mod100 <= 14 ) {
+        return 'дней';
+    }
+    if ( 1 === $mod10 ) {
+        return 'день';
+    }
+    if ( $mod10 >= 2 && $mod10 <= 4 ) {
+        return 'дня';
+    }
+    return 'дней';
 }

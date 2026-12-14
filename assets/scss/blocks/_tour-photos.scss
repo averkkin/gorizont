@@ -1,0 +1,44 @@
+@use '../helpers/index' as *;
+
+// Фото экскурсионного тура одним блоком после описания (вместо фото по дням)
+.tour-photos {
+  padding-top: fluid(140, 70);
+  color: var(--color-dark);
+  background-color: var(--color-light);
+
+  .h2 {
+    @include fluid-text(96, 36);
+    color: var(--color-dark);
+    margin-bottom: rem(50);
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(rem(280), 1fr));
+    gap: fluid(20, 10);
+  }
+
+  &__img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: fluid(24, 14);
+    cursor: zoom-in;
+    transition: transform 0.3s ease, filter 0.3s ease;
+
+    @include hover {
+      transform: scale(1.02);
+      filter: brightness(1.05);
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--color-accent);
+      outline-offset: rem(3);
+    }
+  }
+
+  // Программа сразу после фото — без второго большого отступа
+  & + .tour-timeline {
+    padding-top: fluid(100, 50);
+  }
+}

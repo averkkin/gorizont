@@ -2,19 +2,19 @@
 $local_url = gorizont_schedule_page_url('local_tours');
 $intl_url  = gorizont_schedule_page_url('intl_tours', home_url('/tour-schedule/'));
 ?>
-<section class="tour-directions" aria-label="Расписание туров">
+<section class="tour-directions" aria-label="Направления туров">
     <div class="container tour-directions__items">
 
         <article class="tour-directions__item">
             <div class="tour-directions__inner">
                 <span class="total-tour"><?php echo esc_html(gorizont_plural_tours(gorizont_count_schedule_tours('local_tours'))); ?></span>
                 <div class="content">
-                    <h2 class="h2">Расписание местных туров</h2>
+                    <h2 class="h2">ПВД: Восточный Саян и&nbsp;Хамар-Дабан</h2>
                     <div class="action">
                         <?php if ($local_url) : ?>
-                            <a href="<?php echo esc_url($local_url); ?>">Смотреть расписание</a>
+                            <a href="<?php echo esc_url($local_url); ?>">Смотреть туры</a>
                         <?php else : ?>
-                            <a href="#develop-form" rel="modal:open">Смотреть расписание</a>
+                            <a href="#develop-form" rel="modal:open">Смотреть туры</a>
                         <?php endif; ?>
                         <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/img/icons/arrow-right-link.svg'); ?>" alt="" aria-hidden="true">
                     </div>
@@ -27,9 +27,9 @@ $intl_url  = gorizont_schedule_page_url('intl_tours', home_url('/tour-schedule/'
             <div class="tour-directions__inner">
                 <span class="total-tour"><?php echo esc_html(gorizont_plural_tours(gorizont_count_schedule_tours('intl_tours'))); ?></span>
                 <div class="content">
-                    <h2 class="h2">Расписание выездных туров</h2>
+                    <h2 class="h2">Многодневные активные туры</h2>
                     <div class="action">
-                        <a href="<?php echo esc_url($intl_url); ?>">Смотреть расписание</a>
+                        <a href="<?php echo esc_url($intl_url); ?>">Смотреть туры</a>
                         <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/img/icons/arrow-right-link.svg'); ?>" alt="" aria-hidden="true">
                     </div>
                 </div>

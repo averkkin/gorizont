@@ -4,8 +4,8 @@
         <div class="direction__content">
             <p class="direction__eyebrow">альпинизм и трекинг</p>
             <div class="direction__heading">
-                <h2 class="h2 direction__h2">Походы и восхождения для всех уровней подготовки</h2>
-                <p class="p direction__p">Восхождения в горах Восточного Саяна, а&nbsp;также туры на Кавказ, Памир, и на вершины по&nbsp;всему миру.</p>
+                <h2 class="h2 direction__h2">Горы зовут…</h2>
+                <p class="p direction__p">От походов выходного дня в&nbsp;горах Восточного Саяна и&nbsp;Хамар-Дабана до&nbsp;экспедиций на&nbsp;7-ми&nbsp;тысячники</p>
             </div>
             <a class="button" href="<?php echo esc_url(home_url('/tours-direct')); ?>">смотреть туры</a>
             <span class="direction__count" aria-hidden="true">01</span>
@@ -22,13 +22,13 @@
         <div class="direction__content">
             <p class="direction__eyebrow">Экскурсионные туры</p>
             <div class="direction__heading">
-                <h2 class="h2 direction__h2">Путешествуйте с&nbsp;пользой и&nbsp;комфортом</h2>
-                <p class="p direction__p">Самые интересные маршруты по Китаю, в Кыргызстане, Камбодже, Индии, на Кавказе и многие другие</p>
+                <h2 class="h2 direction__h2">Открываем мир вместе</h2>
+                <p class="p direction__p">Путешествуйте осознанно: экскурсии по&nbsp;России и&nbsp;миру с&nbsp;вниманием к&nbsp;каждой детали</p>
             </div>
             <?php if ($excursions_url = gorizont_schedule_page_url('intl_excursions')) : ?>
-                <a class="button" href="<?php echo esc_url($excursions_url); ?>">смотреть расписание</a>
+                <a class="button" href="<?php echo esc_url($excursions_url); ?>">смотреть туры</a>
             <?php else : ?>
-                <a class="button" href="#develop-form" rel="modal:open">смотреть расписание</a>
+                <a class="button" href="#develop-form" rel="modal:open">смотреть туры</a>
             <?php endif; ?>
             <span class="direction__count" aria-hidden="true">02</span>
         </div>
@@ -42,7 +42,7 @@
             <p class="direction__eyebrow">С детьми и&nbsp;для&nbsp;детей</p>
             <div class="direction__heading">
                 <h2 class="h2 direction__h2">Познавательные приключения для&nbsp;детей</h2>
-                <p class="p direction__p">Поездки для вашего класса по городам России и за её пределы. Безопасно, увлекательно, и&nbsp;с&nbsp;упором на развитие и сплоченность.</p>
+                <p class="p direction__p">Поездки для вашего класса по городам России и за её пределы. Безопасно, увлекательно, и&nbsp;с&nbsp;уклоном на развитие и сплоченность.</p>
             </div>
             <?php if ($kids_url = gorizont_schedule_page_url('kids_tours')) : ?>
                 <a class="button" href="<?php echo esc_url($kids_url); ?>">узнать больше</a>
