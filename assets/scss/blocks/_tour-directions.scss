@@ -8,7 +8,7 @@
   &__items {
     display: flex;
     gap: rem(20);
-    z-index: 6; // карточки над зерном .has-texture (z-index: 5); фон секции остаётся под зерном
+    z-index: 1; // зерно .has-texture лежит и на карточках — это стиль сайта
     padding-block: fluid(110, 60);
 
     @include tablet {

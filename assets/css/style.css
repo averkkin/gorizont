@@ -1444,7 +1444,7 @@ body:has(#primary > #hero-glide:first-child, #primary > .hero:first-child) .head
 .tour-directions__items {
   display: flex;
   gap: 1.25rem;
-  z-index: 6;
+  z-index: 1;
   padding-block: clamp(3.75rem, 2.742768595rem + 4.132231405vw, 6.875rem);
 }
 @media (width <= 63.99875rem) {
