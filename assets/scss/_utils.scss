@@ -102,8 +102,7 @@
   bottom: 0;
   z-index: 2;
   pointer-events: none;
-  -webkit-backdrop-filter: blur(15.5px);
-  backdrop-filter: blur(15.5px);
+  // Размытие фото убрано (клиент, 9.12: «эффект или некачественная фотография?»). Текст читается за счёт .bg-blur-gradient
 
   -webkit-mask-image: linear-gradient(to bottom,
           transparent 0%,

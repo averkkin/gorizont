@@ -19,6 +19,7 @@
   &__item {
     height: fluid(585, 300);
     position: relative;
+    z-index: 6; // фото обложки над зерном .has-texture (z-index: 5) — иначе выглядит как «плохое качество»
     overflow: hidden;
     border-radius: fluid(30, 20);
 

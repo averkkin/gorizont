@@ -427,8 +427,6 @@ svg * {
   bottom: 0;
   z-index: 2;
   pointer-events: none;
-  -webkit-backdrop-filter: blur(15.5px);
-  backdrop-filter: blur(15.5px);
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.1) 20%, rgba(0, 0, 0, 0.3) 40%, rgba(0, 0, 0, 0.7) 70%, black 100%);
   mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.1) 20%, rgba(0, 0, 0, 0.3) 40%, rgba(0, 0, 0, 0.7) 70%, black 100%);
 }
@@ -1457,6 +1455,7 @@ body:has(#primary > #hero-glide:first-child, #primary > .hero:first-child) .head
 .tour-directions__item {
   height: clamp(18.75rem, 13.0087809917rem + 23.5537190083vw, 36.5625rem);
   position: relative;
+  z-index: 6;
   overflow: hidden;
   border-radius: clamp(1.25rem, 1.048553719rem + 0.826446281vw, 1.875rem);
 }
