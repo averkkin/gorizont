@@ -94,7 +94,7 @@
 
 // Страницы с большим фото на первом экране: шапка прозрачная, поверх фото (клиент: «чёрная рамка — нет»).
 // Лёгкое затемнение сверху, чтобы логотип и меню читались на любом снимке
-body:has(#primary > #hero-glide:first-child, #primary > .hero:first-child) .header {
+body:has(#primary > #hero-glide:first-child, #primary > .hero:first-child, #primary > .tour-directions) .header {
   position: absolute;
   inset-inline: 0;
   top: 0;

@@ -5,11 +5,22 @@
   overflow: hidden;
   position: relative;
 
+  // Как на главной: фото уходит под прозрачную шапку и плавно перетекает в цвет подвала
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(to bottom, rgb(48 40 34 / 0) 0%, rgb(48 40 34 / 0) 55%, rgb(48 40 34 / 0.6) 80%, var(--color-brown) 100%);
+  }
+
   &__items {
     display: flex;
     gap: rem(20);
     z-index: 1; // зерно .has-texture лежит и на карточках — это стиль сайта
     padding-block: fluid(110, 60);
+    padding-top: calc(#{fluid(100, 80)} + #{fluid(110, 60)}); // + высота шапки, она теперь поверх фона
 
     @include tablet {
       flex-direction: column;

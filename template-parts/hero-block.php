@@ -2,7 +2,7 @@
 // Задаем значения по умолчанию, если в админке пусто
 $title = !empty($args['title']) ? $args['title'] : 'Экспедиции <br>и выездные походы';
 $desc  = !empty($args['desc']) ? $args['desc'] : 'Путешествия по России и миру — Кавказ, Алтай, Памир, Непал и другие маршруты для тех, кто хочет испытать себя';
-$bg    = !empty($args['bg']) ? $args['bg'] : get_template_directory_uri() . '/assets/img/images/hero-2.jpg';
+$bg    = !empty($args['bg']) ? $args['bg'] : get_template_directory_uri() . '/assets/img/images/hero-schedule.jpg';
 // Плавный уход фото в фон, как на странице тура, — когда ниже идёт желтый блок описания
 $fade  = !empty($args['fade']);
 $position = !empty($args['position']) ? $args['position'] : '';

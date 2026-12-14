@@ -8,6 +8,17 @@
   position: relative;
   padding-block: fluid(110, 60);
 
+  // Фото чистые, без вшитого блюра: читаемость текста — градиентом, как на главной.
+  // Где есть свой .bg-blur-gradient (переход в жёлтый блок), второй слой не нужен
+  &:not(:has(.bg-blur-gradient))::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(to bottom, rgb(48 40 34 / 0.55) 0%, rgb(48 40 34 / 0) 22%, rgb(48 40 34 / 0) 40%, rgb(48 40 34 / 0.6) 70%, var(--color-brown) 100%);
+  }
+
   .inner {
     height: 100%;
     display: flex;
