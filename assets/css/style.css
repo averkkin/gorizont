@@ -1444,7 +1444,7 @@ body:has(#primary > #hero-glide:first-child, #primary > .hero:first-child) .head
 .tour-directions__items {
   display: flex;
   gap: 1.25rem;
-  z-index: 1;
+  z-index: 6;
   padding-block: clamp(3.75rem, 2.742768595rem + 4.132231405vw, 6.875rem);
 }
 @media (width <= 63.99875rem) {
@@ -1455,7 +1455,6 @@ body:has(#primary > #hero-glide:first-child, #primary > .hero:first-child) .head
 .tour-directions__item {
   height: clamp(18.75rem, 13.0087809917rem + 23.5537190083vw, 36.5625rem);
   position: relative;
-  z-index: 6;
   overflow: hidden;
 }
 .tour-directions__item::after {

@@ -8,7 +8,7 @@
   &__items {
     display: flex;
     gap: rem(20);
-    z-index: 1;
+    z-index: 6; // карточки над зерном .has-texture (z-index: 5); фон секции остаётся под зерном
     padding-block: fluid(110, 60);
 
     @include tablet {
@@ -19,7 +19,6 @@
   &__item {
     height: fluid(585, 300);
     position: relative;
-    z-index: 6; // фото обложки над зерном .has-texture (z-index: 5) — иначе выглядит как «плохое качество»
     overflow: hidden;
 
     // Затемнение снизу под заголовком — отдельным слоем, а не вшитым в фото (фото — чистые оригиналы из макета)
