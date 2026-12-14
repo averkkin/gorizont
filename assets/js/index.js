@@ -516,7 +516,7 @@ const initScheduleFormats = () => {
         formatsElement.querySelectorAll('[data-js-route]').forEach((routeButton) => {
             const key = normalize(routeButton.textContent.split(/\s[–—-]\s|\d{3,}/)[0])
             const tour = key && tours.find((tourElement) => {
-                const title = normalize(tourElement.querySelector('.title')?.textContent)
+                const title = normalize(tourElement.querySelector('h3.title')?.textContent)
                 return title && (title.includes(key) || key.includes(title))
             })
             if (!tour) {
