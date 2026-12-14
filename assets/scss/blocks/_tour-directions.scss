@@ -21,6 +21,16 @@
     position: relative;
     z-index: 6; // фото обложки над зерном .has-texture (z-index: 5) — иначе выглядит как «плохое качество»
     overflow: hidden;
+
+    // Затемнение снизу под заголовком — отдельным слоем, а не вшитым в фото (фото — чистые оригиналы из макета)
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(to bottom, rgb(20 16 14 / 0.25) 0%, rgb(20 16 14 / 0) 28%, rgb(20 16 14 / 0) 42%, rgb(20 16 14 / 0.78) 100%);
+      pointer-events: none;
+    }
     border-radius: fluid(30, 20);
 
     .background {
