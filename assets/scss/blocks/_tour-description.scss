@@ -54,13 +54,11 @@
   &__meta-grid {
     width: 100%;
     display: flex;
-    flex-wrap: wrap; // пять плашек: при нехватке места переносятся
     justify-content: space-between;
     gap: fluid(40, 20);
 
     & .group-meta {
       flex: 1;
-      min-width: rem(170);
       display: grid;
       grid-template-columns: fluid(9, 3) 1fr;
       grid-template-rows: auto auto;
@@ -96,6 +94,14 @@
     }
   }
 
+  // Четыре плашки и больше (ПВД: Формат / Где / Когда / Продолжительность / Сложность) — сеткой 3 + 2,
+  // в одну строку крупные значения не помещаются и наезжают друг на друга
+  &__meta-grid:has(> .group-meta:nth-child(4)) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: fluid(40, 20);
+  }
+
   @include tablet {
     &__meta-grid {
       flex-wrap: wrap;
@@ -103,6 +109,10 @@
 
     &__meta-grid .group-meta {
       min-width: calc(50% - rem(20));
+    }
+
+    &__meta-grid:has(> .group-meta:nth-child(4)) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
@@ -118,6 +128,10 @@
 
     &__meta-grid .group-meta {
       min-width: 0;
+    }
+
+    &__meta-grid:has(> .group-meta:nth-child(4)) {
+      grid-template-columns: 1fr;
     }
   }
 }
