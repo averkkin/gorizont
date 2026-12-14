@@ -1062,13 +1062,13 @@ body:has(#primary > #hero-glide:first-child, #primary > .hero:first-child) .head
   aspect-ratio: 1920/847;
   z-index: 0;
   pointer-events: none;
-  background: linear-gradient(to bottom, rgba(48, 40, 34, 0) 0%, rgba(48, 40, 34, 0) 44%, rgba(48, 40, 34, 0.55) 72%, #302822 100%);
+  background: linear-gradient(to bottom, rgba(48, 40, 34, 0.55) 0%, rgba(48, 40, 34, 0) 20%, rgba(48, 40, 34, 0) 44%, rgba(48, 40, 34, 0.55) 72%, #302822 100%);
 }
 @media (width <= 47.99875rem) {
   .hero-slide::after {
     aspect-ratio: auto;
     height: 18.75rem;
-    background: linear-gradient(to bottom, rgba(48, 40, 34, 0) 0%, rgba(48, 40, 34, 0) 50%, #302822 100%);
+    background: linear-gradient(to bottom, rgba(48, 40, 34, 0.55) 0%, rgba(48, 40, 34, 0) 30%, rgba(48, 40, 34, 0) 50%, #302822 100%);
   }
 }
 @media (width <= 47.99875rem) {

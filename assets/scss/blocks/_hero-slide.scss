@@ -14,12 +14,12 @@
     aspect-ratio: 1920 / 847;
     z-index: 0;
     pointer-events: none;
-    background: linear-gradient(to bottom, rgb(48 40 34 / 0) 0%, rgb(48 40 34 / 0) 44%, rgb(48 40 34 / 0.55) 72%, #302822 100%);
+    background: linear-gradient(to bottom, rgb(48 40 34 / 0.55) 0%, rgb(48 40 34 / 0) 20%, rgb(48 40 34 / 0) 44%, rgb(48 40 34 / 0.55) 72%, #302822 100%);
 
     @include mobile {
       aspect-ratio: auto;
       height: rem(300);
-      background: linear-gradient(to bottom, rgb(48 40 34 / 0) 0%, rgb(48 40 34 / 0) 50%, #302822 100%);
+      background: linear-gradient(to bottom, rgb(48 40 34 / 0.55) 0%, rgb(48 40 34 / 0) 30%, rgb(48 40 34 / 0) 50%, #302822 100%);
     }
   }
 
