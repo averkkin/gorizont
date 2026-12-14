@@ -4,6 +4,25 @@
   position: relative;
   height: fluid(847, 400);
 
+  // Низ фото уходит в цвет фона — как «Rectangle 2» в макете. Фото чистые, без вшитого блюра
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    aspect-ratio: 1920 / 847;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(to bottom, rgb(48 40 34 / 0) 0%, rgb(48 40 34 / 0) 44%, rgb(48 40 34 / 0.55) 72%, #302822 100%);
+
+    @include mobile {
+      aspect-ratio: auto;
+      height: rem(300);
+      background: linear-gradient(to bottom, rgb(48 40 34 / 0) 0%, rgb(48 40 34 / 0) 50%, #302822 100%);
+    }
+  }
+
   @include mobile {
     height: rem(520);
   }
