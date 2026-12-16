@@ -12,7 +12,18 @@
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    background: linear-gradient(to bottom, rgb(48 40 34 / 0) 0%, rgb(48 40 34 / 0) 55%, rgb(48 40 34 / 0.6) 80%, var(--color-brown) 100%);
+// Набирает цвет постепенно и становится сплошным ещё до края — у подвала нет видимой границы
+    background: linear-gradient(
+      to bottom,
+      rgb(48 40 34 / 0) 20%,
+      rgb(48 40 34 / 0.08) 32%,
+      rgb(48 40 34 / 0.24) 44%,
+      rgb(48 40 34 / 0.48) 56%,
+      rgb(48 40 34 / 0.72) 68%,
+      rgb(48 40 34 / 0.9) 80%,
+      rgb(48 40 34 / 0.98) 89%,
+      var(--color-brown) 95%
+    );
   }
 
   &__items {
@@ -123,4 +134,9 @@
     object-fit: cover;
     object-position: bottom;
   }
+}
+
+// Зерно страницы тоже растворяется к подвалу: раньше оно обрывалось ровно на его границе
+.has-texture:has(> .tour-directions:last-child)::after {
+  mask-image: linear-gradient(to top, transparent rem(40), #000 rem(320));
 }
