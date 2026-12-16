@@ -59,7 +59,7 @@
                             <a class="button button--outline" href="<?php echo esc_url(gorizont_chat_button_url()); ?>" target="_blank" rel="noopener"><?php echo esc_html(gorizont_chat_button_text()); ?></a>
                         </div>
                     </div>
-                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/img/images/hero-jeep-road-2.jpg'); ?>" alt="" width="1920" height="847" class="hero-slide__background" aria-hidden="true">
+                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/img/images/hero-jeep-road-3.jpg'); ?>" alt="" width="1920" height="847" class="hero-slide__background" aria-hidden="true">
                 </div>
             </li>
             <li class="glide__slide">
