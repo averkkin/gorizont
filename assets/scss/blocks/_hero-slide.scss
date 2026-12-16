@@ -1,5 +1,10 @@
 @use '../helpers/index' as *;
 
+// Отступ кнопок слайда от его низа — по нему же стоят стрелки
+$buttons-bottom: fluid(140, 10);
+// Прозрачное поле вокруг кружка внутри иконки 48×48
+$icon-inset: rem(6);
+
 .hero-slide {
   position: relative;
   height: fluid(847, 400);
@@ -33,7 +38,7 @@
     gap: fluid(70, 30);
     height: 100%;
     justify-content: end;
-    padding-bottom: fluid(140, 10);
+    padding-bottom: $buttons-bottom;
     padding-left: fluid(240, 30);
     z-index: 2;
 
@@ -117,8 +122,17 @@
   }
 
   &__arrow {
+    // Стрелки стоят в блоке сразу под слайдом: поднимаем так, чтобы низ кружков совпал с низом кнопок
     position: absolute;
-    bottom: fluid(120, 30);
+    top: calc(-1 * #{$buttons-bottom} - #{rem(48)} + #{$icon-inset});
+    width: rem(48);
+    height: rem(48);
+
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
 
     svg path {
       fill: none;
@@ -131,7 +145,7 @@
 
     @include mobile {
       position: relative;
-      bottom: 0;
+      top: 0;
     }
   }
 
@@ -152,12 +166,16 @@
     }
   }
 
-  &__arrow-right {
-    //left: fluid(70, 20);
+  &__arrow-left {
+    left: calc(var(--container-padding-x) - #{$icon-inset}); // край кружка — ровно под логотипом
 
-    @include laptop {
-      left: rem(65);
+    @include mobile {
+      left: 0;
     }
+  }
+
+  &__arrow-right {
+    left: calc(var(--container-padding-x) - #{$icon-inset} + #{rem(54)});
 
     @include mobile {
       position: relative;
@@ -167,7 +185,7 @@
 
   &__arrow-down {
     position: absolute;
-    right: 0;
+    right: calc(var(--container-padding-x) - #{$icon-inset});
 
     @include tablet {
       display: none;

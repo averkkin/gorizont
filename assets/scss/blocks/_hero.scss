@@ -59,6 +59,11 @@
     justify-content: space-between;
     gap: rem(24);
 
+    // В иконке поле 6px вокруг кружка: сдвигаем, чтобы кружок стоял вровень с кнопками и краем страницы
+    .hero__arrow-down {
+      margin: 0 rem(-6) rem(-6) 0;
+    }
+
     .actions {
       display: flex;
       gap: fluid(15, 10);
