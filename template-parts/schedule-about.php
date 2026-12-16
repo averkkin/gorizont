@@ -5,6 +5,7 @@ $about_title   = carbon_get_post_meta($page_id, 'schedule_about_title');
 $about_text    = carbon_get_post_meta($page_id, 'schedule_about_text');
 $about_meta    = carbon_get_post_meta($page_id, 'schedule_about_meta');
 $formats_title = carbon_get_post_meta($page_id, 'schedule_formats_title');
+$routes_title  = carbon_get_post_meta($page_id, 'schedule_routes_title');
 $formats       = carbon_get_post_meta($page_id, 'schedule_formats');
 
 $split_lines = static function ($text) {
@@ -43,8 +44,8 @@ $split_lines = static function ($text) {
     <section class="schedule-formats" aria-labelledby="schedule-formats-title" data-js-schedule-formats>
         <div class="container inner">
             <header class="schedule-formats__header">
-                <h2 id="schedule-formats-title" class="h2"><?php echo esc_html($formats_title ?: 'Продолжительность'); ?></h2>
-                <div class="schedule-formats__tabs" role="tablist" aria-label="<?php echo esc_attr($formats_title ?: 'Продолжительность'); ?>">
+                <h2 id="schedule-formats-title" class="h2"><?php echo esc_html($formats_title ?: 'Продолжительность походов'); ?></h2>
+                <div class="schedule-formats__tabs" role="tablist" aria-label="<?php echo esc_attr($formats_title ?: 'Продолжительность походов'); ?>">
                     <?php foreach ($formats as $index => $format) : ?>
                         <button
                                 type="button"
@@ -70,29 +71,31 @@ $split_lines = static function ($text) {
                         aria-labelledby="schedule-format-tab-<?php echo esc_attr($index); ?>"
                         <?php echo 0 === $index ? '' : 'hidden'; ?>
                 >
-                    <div class="schedule-formats__about">
-                        <?php if (!empty($format['title'])) : ?>
-                            <h3 class="h3"><?php echo esc_html($format['title']); ?></h3>
-                        <?php endif; ?>
-                        <div class="schedule-formats__text">
-                            <?php echo wp_kses_post(wpautop($format['text'])); ?>
+                    <div class="schedule-formats__sheet">
+                        <div class="schedule-formats__about">
+                            <?php if (!empty($format['title'])) : ?>
+                                <h3 class="h3"><?php echo esc_html($format['title']); ?></h3>
+                            <?php endif; ?>
+                            <div class="schedule-formats__text">
+                                <?php echo wp_kses_post(wpautop($format['text'])); ?>
+                            </div>
                         </div>
-                    </div>
 
-                    <?php if ($included) : ?>
-                        <section class="schedule-formats__included">
-                            <h4 class="schedule-formats__label">Входит в стоимость</h4>
-                            <ul>
-                                <?php foreach ($included as $line) : ?>
-                                    <li><span class="box" aria-hidden="true"><img src="<?php echo esc_url(get_template_directory_uri() . '/assets/img/icons/check.svg'); ?>" alt=""></span><?php echo esc_html(ltrim($line, '-– ')); ?></li>
-                                <?php endforeach; ?>
-                            </ul>
-                        </section>
-                    <?php endif; ?>
+                        <?php if ($included) : ?>
+                            <section class="schedule-formats__included">
+                                <h4 class="schedule-formats__label">Входит в стоимость</h4>
+                                <ul>
+                                    <?php foreach ($included as $line) : ?>
+                                        <li><span class="box" aria-hidden="true"><img src="<?php echo esc_url(get_template_directory_uri() . '/assets/img/icons/check.svg'); ?>" alt=""></span><?php echo esc_html(ltrim($line, '-– ')); ?></li>
+                                    <?php endforeach; ?>
+                                </ul>
+                            </section>
+                        <?php endif; ?>
+                    </div>
 
                     <?php if ($routes) : ?>
                         <section class="schedule-formats__routes">
-                            <h3 class="h3 schedule-formats__routes-title">Маршруты</h3>
+                            <h2 class="h2"><?php echo esc_html($routes_title ?: 'Маршруты'); ?></h2>
                             <ul>
                                 <?php foreach ($routes as $route) : ?>
                                     <?php // Кнопка ведёт к карточке тура ниже (связь по названию — initScheduleFormats) ?>

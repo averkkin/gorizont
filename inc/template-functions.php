@@ -59,7 +59,7 @@ function gorizont_template_page_url( $template ) {
  * Положение широкой обложки: какую часть кадра оставить при обрезке.
  */
 function gorizont_hero_position_style( $position ) {
-    $map = array( 'top' => 'center 20%', 'bottom' => 'center 85%' );
+    $map = array( 'top-edge' => 'center 0%', 'top' => 'center 20%', 'bottom' => 'center 85%' );
 
     return isset( $map[ $position ] ) ? ' style="object-position: ' . $map[ $position ] . '"' : '';
 }

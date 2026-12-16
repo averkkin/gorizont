@@ -18,6 +18,7 @@ function crb_attach_page_and_tour_fields() {
             Field::make('select', 'hero_position', 'Что важнее на фоне (обложка — широкая полоса)')
                 ->add_options(array(
                     '' => 'По центру',
+                    'top-edge' => 'Самый верх кадра (например, купол или вершина)',
                     'top' => 'Верх кадра',
                     'bottom' => 'Низ кадра',
                 )),
@@ -43,14 +44,15 @@ function crb_attach_page_and_tour_fields() {
                 ->set_help_text('Абзацы разделяйте пустой строкой. Если пусто — желтый блок описания не выводится'),
             Field::make('complex', 'schedule_about_meta', 'Плашки под описанием')
                 ->setup_labels(array('plural_name' => 'Плашки', 'singular_name' => 'плашку'))
-                ->set_max(3)
+                ->set_max(5)
                 ->add_fields(array(
                     Field::make('text', 'label', 'Подпись (например: Где:)')->set_width(50),
                     Field::make('text', 'text', 'Значение')->set_width(50),
                 ))
                 ->set_header_template('<%- label %>'),
 
-            Field::make('text', 'schedule_formats_title', 'Заголовок вкладок')->set_default_value('Продолжительность'),
+            Field::make('text', 'schedule_formats_title', 'Заголовок вкладок')->set_default_value('Продолжительность походов'),
+            Field::make('text', 'schedule_routes_title', 'Заголовок списка маршрутов')->set_default_value('Маршруты'),
             Field::make('complex', 'schedule_formats', 'Форматы (вкладки)')
                 ->setup_labels(array('plural_name' => 'Форматы', 'singular_name' => 'формат'))
                 ->set_layout('tabbed-horizontal')
@@ -158,6 +160,7 @@ function crb_attach_single_tour_fields() {
             Field::make('select', 'tour_hero_position', 'Что важнее на обложке (обложка — широкая полоса, фото обрезается)')
                 ->add_options(array(
                     '' => 'По центру',
+                    'top-edge' => 'Самый верх кадра (например, купол или вершина)',
                     'top' => 'Верх кадра',
                     'bottom' => 'Низ кадра',
                 )),
@@ -166,15 +169,15 @@ function crb_attach_single_tour_fields() {
             Field::make('textarea', 'tour_hero_description', 'Описание тура')
                 ->set_help_text('Текст в блоке «Описание тура» на странице тура. Абзацы разделяйте пустой строкой. Если пусто — берётся текст из «Отрывка»'),
             Field::make('text', 'tour_where', 'Где (например: Кавказ, Эльбрус)')
-                ->set_help_text('Плашка на странице тура'),
+                ->set_help_text('Плашка на странице тура. Незаполненные плашки на сайте не показываются'),
             Field::make('text', 'tour_when', 'Когда (например: июль — август)')
                 ->set_help_text('Плашка на странице тура'),
             Field::make('text', 'tour_duration_days', 'Продолжительность (например: 4 дня / 3 ночи)')
                 ->set_help_text('Текст на странице тура. В карточке показывается, если не указана дата начала'),
             Field::make('text', 'tour_difficulty', 'Сложность (например: доступно всем)')
-                ->set_help_text('Текст на странице тура. У школьных поездок выводится как «Для кого»'),
+                ->set_help_text('Текст на странице тура. У школьных поездок выводится как «Для кого». У экскурсионных туров не показывается'),
             Field::make('text', 'tour_format', 'Формат (например: Автобусно-пешеходный тур)')
-                ->set_help_text('Текст на странице тура, рядом с продолжительностью и сложностью'),
+                ->set_help_text('Текст на странице тура, рядом с продолжительностью и сложностью. У экскурсионных туров не показывается'),
 
             // 2. Блок "Программа по дням" (Сложный повторяемый элемент)
             Field::make('complex', 'tour_program', 'Программа по дням')

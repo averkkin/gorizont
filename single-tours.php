@@ -62,13 +62,14 @@ $currency_symbol = isset($currency_symbols[$currency]) ? $currency_symbols[$curr
                 </div>
                 <?php
                 // Пустые плашки не выводим: у недозаполненного тура не будет «Сложность:» без значения.
-                // Пять плашек по схеме клиента: Формат / Где / Когда / Продолжительность / Сложность
+                // Пять плашек по схеме клиента: Формат / Где / Когда / Продолжительность / Сложность.
+                // У экскурсионных туров — три: Где / Когда / Продолжительность
                 $meta_items = array_filter(array(
-                    'Формат:' => $format,
+                    'Формат:' => $is_excursion ? '' : $format,
                     'Где:' => carbon_get_post_meta($tour_id, 'tour_where'),
                     'Когда:' => carbon_get_post_meta($tour_id, 'tour_when'),
                     'Продолжительность:' => $duration,
-                    ($is_kids_tour ? 'Для кого:' : 'Сложность:') => $difficulty,
+                    ($is_kids_tour ? 'Для кого:' : 'Сложность:') => $is_excursion ? '' : $difficulty,
                 ), function ($value) {
                     return '' !== trim((string) $value);
                 });

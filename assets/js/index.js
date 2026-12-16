@@ -642,7 +642,7 @@ const revealSelectors = [
     '.products-hero__image',
     '.product-card',
     '.tour-description__content > *',
-    '.schedule-formats__header',
+    '.schedule-formats__header .h2',
     '.tour-timeline .h2',
     '.timeline__item',
     '.tour-conditions .h2',

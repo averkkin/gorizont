@@ -6,10 +6,11 @@
   color: var(--color-dark);
   background-color: var(--color-light);
 
+  --formats-tint: #FEF1DB; // светлый тон акцентного цвета
+
   .inner {
     display: flex;
     flex-direction: column;
-    gap: fluid(60, 30);
 
     padding-top: fluid(110, 60);
   }
@@ -25,51 +26,61 @@
     color: var(--color-dark);
   }
 
-  // Вкладки «как у папок»: явно видно, что их можно нажать и какая открыта
+  // Вкладки «как у папок» (просьба клиента): открытая — цвета рамки листа и чуть выше, закрытые — светлые
   &__tabs {
     display: flex;
-    flex-wrap: wrap;
-    gap: rem(6);
-    border-bottom: 2px solid var(--color-accent);
+    align-items: flex-end;
+    gap: rem(8);
   }
 
   &__tab {
-    @include fluid-text(20, 16);
+    @include fluid-text(22, 16);
 
-    margin-bottom: -2px;
-    padding: fluid(16, 10) fluid(32, 18);
+    padding: fluid(18, 12) fluid(44, 22);
     color: var(--color-dark);
     font-weight: 600;
-    border: 2px solid var(--color-dark-15);
-    border-bottom-color: var(--color-accent);
-    border-radius: rem(16) rem(16) 0 0;
-    background: var(--color-dark-10);
+    white-space: nowrap;
+    border: 0;
+    border-radius: fluid(22, 14) fluid(22, 14) 0 0;
+    background: var(--formats-tint);
     cursor: pointer;
-    transition: background-color 0.2s ease, border-color 0.2s ease;
+    transition: background-color 0.2s ease;
 
     @include hover {
-      background: var(--color-dark-15);
+      background: #FBDDA9;
     }
 
     &.active {
+      padding-block: fluid(24, 16);
       background: var(--color-accent);
-      border-color: var(--color-accent);
+      cursor: default;
     }
 
     &:focus-visible {
       outline: 2px solid var(--color-dark);
-      outline-offset: rem(2);
+      outline-offset: rem(-6);
     }
   }
 
   &__panel {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: fluid(40, 20);
+    display: flex;
+    flex-direction: column;
+    gap: fluid(100, 50);
 
     &[hidden] {
       display: none;
     }
+  }
+
+  // Лист под вкладками
+  &__sheet {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: fluid(60, 25);
+
+    padding: fluid(60, 24) fluid(60, 18);
+    border: 2px solid var(--color-accent);
+    border-radius: 0 fluid(40, 20) fluid(40, 20) fluid(40, 20);
   }
 
   &__about {
@@ -119,9 +130,9 @@
     gap: fluid(30, 20);
 
     align-self: start;
-    padding: fluid(60, 25);
-    border-radius: fluid(40, 20);
-    background-color: var(--color-dark-10);
+    padding: fluid(50, 20);
+    border-radius: fluid(30, 16);
+    background-color: var(--formats-tint);
 
     ul {
       display: flex;
@@ -157,11 +168,9 @@
   }
 
   &__routes {
-    grid-column: 1 / -1;
-
     display: flex;
     flex-direction: column;
-    gap: fluid(20, 15);
+    gap: fluid(50, 20);
 
     ul {
       display: flex;
@@ -172,12 +181,6 @@
     li {
       display: flex;
     }
-  }
-
-  // «Маршруты» — крупно, как заголовок блока
-  &__routes-title {
-    @include fluid-text(36, 24);
-    color: var(--color-dark);
   }
 
   // Кнопка маршрута: переносит к карточке этого тура
@@ -213,12 +216,26 @@
   }
 
   @include tablet {
-    &__panel {
+    &__sheet {
       grid-template-columns: 1fr;
     }
 
     &__included li {
       align-items: flex-start;
+    }
+  }
+
+  // На телефоне вкладки делят ширину поровну
+  @include mobile {
+    &__tab {
+      flex: 1 1 0;
+      padding-inline: rem(6);
+      text-align: center;
+    }
+
+    // Последняя вкладка доходит до правого края — угол листа под ней прямой
+    &__sheet {
+      border-top-right-radius: 0;
     }
   }
 }
