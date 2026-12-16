@@ -1849,6 +1849,7 @@ body:has(#primary > #hero-glide:first-child, #primary > .hero:first-child, #prim
   display: flex;
   align-items: flex-end;
   gap: 0.5rem;
+  border-bottom: 0.1875rem solid var(--color-accent);
 }
 .schedule-formats__tab {
   font-size: clamp(1rem, 0.8791322314rem + 0.4958677686vw, 1.375rem);
@@ -1893,9 +1894,7 @@ body:has(#primary > #hero-glide:first-child, #primary > .hero:first-child, #prim
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: clamp(1.5625rem, 0.8574380165rem + 2.8925619835vw, 3.75rem);
-  padding: clamp(1.5rem, 0.7747933884rem + 2.9752066116vw, 3.75rem) clamp(1.125rem, 0.2789256198rem + 3.4710743802vw, 3.75rem);
-  border: 2px solid var(--color-accent);
-  border-radius: 0 clamp(1.25rem, 0.847107438rem + 1.652892562vw, 2.5rem) clamp(1.25rem, 0.847107438rem + 1.652892562vw, 2.5rem) clamp(1.25rem, 0.847107438rem + 1.652892562vw, 2.5rem);
+  padding-top: clamp(1.75rem, 1.1053719008rem + 2.6446280992vw, 3.75rem);
 }
 .schedule-formats__about {
   display: flex;
@@ -2030,9 +2029,6 @@ body:has(#primary > #hero-glide:first-child, #primary > .hero:first-child, #prim
     flex: 1 1 0;
     padding-inline: 0.375rem;
     text-align: center;
-  }
-  .schedule-formats__sheet {
-    border-top-right-radius: 0;
   }
 }
 

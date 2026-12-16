@@ -26,11 +26,13 @@
     color: var(--color-dark);
   }
 
-  // Вкладки «как у папок» (просьба клиента): открытая — цвета рамки листа и чуть выше, закрытые — светлые
+  // Вкладки «как у папок» (просьба клиента): открытая — цвета линии и чуть выше, закрытые — светлые.
+  // Линия во всю ширину, без рамки: вкладка переключает и описание, и маршруты, и карточки туров ниже
   &__tabs {
     display: flex;
     align-items: flex-end;
     gap: rem(8);
+    border-bottom: rem(3) solid var(--color-accent);
   }
 
   &__tab {
@@ -72,15 +74,12 @@
     }
   }
 
-  // Лист под вкладками
   &__sheet {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: fluid(60, 25);
 
-    padding: fluid(60, 24) fluid(60, 18);
-    border: 2px solid var(--color-accent);
-    border-radius: 0 fluid(40, 20) fluid(40, 20) fluid(40, 20);
+    padding-top: fluid(60, 28);
   }
 
   &__about {
@@ -231,11 +230,6 @@
       flex: 1 1 0;
       padding-inline: rem(6);
       text-align: center;
-    }
-
-    // Последняя вкладка доходит до правого края — угол листа под ней прямой
-    &__sheet {
-      border-top-right-radius: 0;
     }
   }
 }
