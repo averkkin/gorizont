@@ -1165,6 +1165,14 @@ body:has(#primary > #hero-glide:first-child, #primary > .hero:first-child, #prim
     width: 100%;
   }
 }
+.hero-slide__controls {
+  min-height: 3.4375rem;
+}
+@media (width > 47.99875rem) {
+  .hero-slide__controls .hero-slide__arrow {
+    position: absolute;
+  }
+}
 @media (width <= 47.99875rem) {
   .hero-slide__controls {
     margin-top: 0.875rem;

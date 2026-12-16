@@ -111,6 +111,15 @@ $icon-inset: rem(6);
   }
 
   &__controls {
+    min-height: rem(55); // стрелки стоят абсолютно, высоту под слайдом держит сам блок
+
+    // Перебиваем общее button[aria-label] { position: relative }
+    @include mobile-above {
+      .hero-slide__arrow {
+        position: absolute;
+      }
+    }
+
     @include mobile {
       margin-top: rem(14);
       width: 100%;
